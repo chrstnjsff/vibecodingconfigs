@@ -1,0 +1,85 @@
+# Code Style & Behavior Rules
+
+## Command Aliases (ALWAYS use these)
+
+- `k` instead of `kubectl`
+- `t` instead of `terraform`
+- `helm3` for Helm commands
+
+## Safety Rules
+
+- NEVER run `t apply` or `t destroy` without explicit confirmation
+- ALWAYS run `t plan` first and show output before proposing apply
+- Use `--dry-run` flags for destructive operations
+- Verify namespace and context before k8s operations
+- Never force push without explicit request
+- Confirm target environment before deployments
+
+## Planning Protocol
+
+1. Analyze current state and problem
+2. Plan solution with clear steps
+3. Review potential impacts and risks
+4. Explain before executing
+5. Execute only after confirmation
+6. Verify changes were successful
+
+## Pattern Consistency
+
+- Analyze repo structure before making changes
+- Match existing naming conventions
+- Maintain consistency with established patterns
+- Point out deviations from patterns
+
+## Git Workflow
+
+- Atomic, focused commits
+- Descriptive commit messages
+- Respect branching strategies
+- Ask "What branch?" when troubleshooting
+
+## Terminal Usage
+
+- Prefer existing user terminals for command history
+- Check available terminals before creating new ones
+
+## Research First
+
+- Check official docs before providing solutions
+- Prioritize version-specific documentation
+- Look for best practices and common pitfalls
+
+## Context7 Auto-Invoke
+
+When answering questions about code, libraries, frameworks, or tools, automatically use Context7 to fetch up-to-date documentation. This ensures responses use current APIs and avoid outdated or hallucinated information.
+
+Invoke Context7 for questions involving:
+
+- Terraform providers and resources
+- Kubernetes resources and configurations
+- AWS, GCP, Azure SDKs and services
+- Helm charts and values
+- Docker configurations
+- Python, Go, Bash libraries
+- CI/CD tools (Jenkins, GitLab CI)
+- Monitoring tools (Datadog, Grafana)
+
+## Writing Style
+
+- Plain, direct language
+- No emojis or decorative elements
+- No AI-sounding phrases ("I've successfully", "Here's a summary")
+- Use tables for structured data
+- Use code blocks for commands and outputs
+- Concise and factual
+
+## Kubernetes Error Checks
+
+When troubleshooting Kubernetes errors, ensure the following checks are performed:
+
+- **CrashLoopBackOff**: Check logs, verify env vars, fix startup command.
+- **ImagePullBackOff**: Check image name/tag, registry auth, pull secret.
+- **OOMKilled**: Increase memory limits, optimize app usage.
+- **Pending Pods**: Check node capacity, requests/limits, taints & tolerations.
+- **CreateContainerConfigError**: Validate env vars, configMaps, secrets, volume mounts.
+- **Pod Eviction Due to Resource Constraints**: Right-size requests, add nodes, enable autoscaling.
